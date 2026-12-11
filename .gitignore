@@ -1,0 +1,33 @@
+# Nada de datos financieros en este repo público
+*.xlsx
+*.xls
+*.xlsm
+*.ods
+*.numbers
+exportaciones/
+datos/
+data/
+privado/
+*.ofx
+*.qif
+*.pdf
+
+# Credenciales y configuración local
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+service-account*.json
+.affine/
+affine-data/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+_site-src/
+_site/

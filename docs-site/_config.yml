@@ -1,0 +1,21 @@
+# Web de documentación de RN Finance (GitHub Pages).
+# La construye .github/workflows/pages.yml desde _site-src/, que genera docs-site/build.mjs.
+title: RN Finance
+description: Plantilla y guías para llevar las finanzas personales con Google Sheets y AFFiNE en local. Sin datos.
+lang: es
+baseurl: /RN-FINANCE
+url: https://littlegreen73.github.io
+repository: littleGreen73/RN-FINANCE
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }

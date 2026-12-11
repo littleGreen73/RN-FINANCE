@@ -1,0 +1,20 @@
+Categoría,Tipo
+Nómina,Ingreso
+Pagas extra,Ingreso
+Otros ingresos,Ingreso
+Alquiler o hipoteca,Gasto fijo
+Suministros,Gasto fijo
+Seguros,Gasto fijo
+Suscripciones,Gasto fijo
+Cuotas de préstamos,Gasto fijo
+Supermercado,Gasto variable
+Restaurantes,Gasto variable
+Transporte,Gasto variable
+Ocio,Gasto variable
+Ropa,Gasto variable
+Salud,Gasto variable
+Viajes,Gasto variable
+Otros gastos,Gasto variable
+Aportación a ahorro,Ahorro
+Aportación a inversión,Inversión
+Transferencia entre cuentas,Transferencia
