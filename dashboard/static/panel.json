@@ -1,0 +1,13 @@
+{
+  "id": "rn-finance",
+  "nombre": "Finanzas",
+  "descripcion": "Dashboard de finanzas personales: solo lectura de la hoja de Google Sheets.",
+  "icono": "kit/logo-dark.svg",
+  "url": "http://127.0.0.1:8765/",
+  "api": {
+    "datos": "/api/finanzas",
+    "resumen": "/api/resumen"
+  },
+  "esquema": "rn-finance/dashboard@1",
+  "tema": "graphite-data"
+}

@@ -1,0 +1,6 @@
+{
+  "_nota": "Copia este fichero como config.local.json (git lo ignora) y pon el id de tu hoja. Nunca subas el id real.",
+  "id_hoja": "PEGA_AQUI_EL_ID_DE_TU_HOJA",
+  "cliente_oauth": "~/.config/rn-finance/cliente-oauth.json",
+  "token": "~/.config/rn-finance/token.json"
+}

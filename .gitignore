@@ -31,3 +31,7 @@ Thumbs.db
 __pycache__/
 _site-src/
 _site/
+
+# Dashboard: datos y configuración local
+config.local.json
+demo*.html

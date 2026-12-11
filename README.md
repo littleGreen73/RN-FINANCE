@@ -11,7 +11,8 @@ Web: https://littlegreen73.github.io/RN-FINANCE/
 | Pieza | Qué hace | Dónde vive |
 |---|---|---|
 | Hoja de Google Sheets | Guarda los movimientos, cuentas, presupuesto, objetivos y deudas, y calcula los resúmenes | Tu Google Drive (privada) |
-| AFFiNE (app de escritorio, espacio local) | Notas, objetivos, revisión mensual y consulta | Tu ordenador |
+| Dashboard ([`dashboard/`](dashboard/)) | Gráficos y resumen de la hoja, solo lectura, con el kit Graphite Data | Tu ordenador |
+| AFFiNE (app de escritorio, espacio local) | Notas y revisión mensual (descartado como panel, ver decisiones) | Tu ordenador |
 | Este repo | Plantilla vacía, documentación, hoja de ruta | GitHub (público) |
 | Claude | Lee la hoja con el conector de Google Sheets y te ayuda a apuntar y revisar | Tu cuenta de Claude |
 
@@ -32,6 +33,10 @@ Web: https://littlegreen73.github.io/RN-FINANCE/
 - [x] Previsión anual al ritmo del año en Presupuesto
 - [x] Columnas opcionales «Pagado por» y «Método de pago»
 - [x] Rutina de revisión mensual documentada
+- [x] Prototipo del dashboard con datos inventados ([`docs/dashboard.md`](docs/dashboard.md))
+- [ ] Dashboard conectado a la hoja real
+- [ ] Apuntar gastos desde el dashboard
+- [ ] Panel de finanzas en el centro de mando
 - [ ] Espacio local de AFFiNE con páginas de Resumen, Objetivos y Revisión mensual
 - [ ] Revisión mensual automática con Claude leyendo la hoja
 - [ ] Opcional: AFFiNE autoalojado con Docker en local y conexión MCP para que Claude escriba en AFFiNE
