@@ -19,11 +19,11 @@
 
   // ---------- tema ----------
   const raiz = document.documentElement;
-  const temaGuardado = localStorage.getItem('rnfin-tema');
-  if (temaGuardado) raiz.dataset.theme = temaGuardado;
+  try { const t = localStorage.getItem('rnfin-tema'); if (t) raiz.dataset.theme = t; } catch (_) { /* sin almacenamiento */ }
+  if (raiz.dataset.theme !== 'light' && raiz.dataset.theme !== 'dark') raiz.dataset.theme = 'dark';
   $('#tema').addEventListener('click', () => {
     raiz.dataset.theme = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('rnfin-tema', raiz.dataset.theme);
+    try { localStorage.setItem('rnfin-tema', raiz.dataset.theme); } catch (_) { /* sin almacenamiento */ }
   });
 
   // ---------- tooltip ----------
