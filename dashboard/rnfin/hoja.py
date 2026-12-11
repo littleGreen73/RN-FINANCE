@@ -3,14 +3,16 @@
 Solo lectura: pide los rangos de las pestañas con la API de Google Sheets y no escribe nada.
 La hoja sigue siendo el motor: Resumen, Presupuesto y Anual se leen ya calculados.
 
-Necesita (solo en tu ordenador, nunca en el repo):
-- config.local.json con el id de la hoja y la ruta a la clave de la cuenta de servicio;
-- la hoja compartida en modo lector con el correo de esa cuenta de servicio;
-- pip install google-auth requests
+Autorización con tu propia cuenta de Google (OAuth de escritorio): la primera vez se abre
+el navegador, das permiso de solo lectura y el token se guarda en tu ordenador, fuera del repo
+(por defecto ~/.config/rn-finance/token.json). Las siguientes veces ya no pregunta.
+
+Necesita: pip install google-auth google-auth-oauthlib requests
 """
 from __future__ import annotations
 
 import datetime as dt
+import pathlib
 from typing import Any
 
 from .esquema import ESQUEMA, TIPOS_RESUMEN
@@ -28,13 +30,42 @@ RANGOS = {
 }
 SOLO_LECTURA = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
 EPOCA_SHEETS = dt.date(1899, 12, 30)
+CARPETA = pathlib.Path("~/.config/rn-finance").expanduser()
+CLIENTE_POR_DEFECTO = CARPETA / "cliente-oauth.json"
+TOKEN_POR_DEFECTO = CARPETA / "token.json"
 
 
-def leer_rangos(id_hoja: str, clave_servicio: str) -> dict[str, list[list[Any]]]:
-    from google.auth.transport.requests import AuthorizedSession  # dependencia opcional
-    from google.oauth2 import service_account
+def credenciales(cliente: pathlib.Path = CLIENTE_POR_DEFECTO, token: pathlib.Path = TOKEN_POR_DEFECTO):
+    """Devuelve credenciales de solo lectura; abre el navegador solo si no hay token válido."""
+    from google.auth.transport.requests import Request  # dependencias opcionales
+    from google.oauth2.credentials import Credentials
+    from google_auth_oauthlib.flow import InstalledAppFlow
 
-    cred = service_account.Credentials.from_service_account_file(clave_servicio, scopes=SOLO_LECTURA)
+    cred = None
+    if token.exists():
+        cred = Credentials.from_authorized_user_file(str(token), SOLO_LECTURA)
+    if cred and cred.valid:
+        return cred
+    if cred and cred.expired and cred.refresh_token:
+        try:
+            cred.refresh(Request())
+        except Exception:  # token caducado o revocado: se vuelve a pedir permiso
+            cred = None
+    if not cred or not cred.valid:
+        if not cliente.exists():
+            raise SystemExit(f"No encuentro el cliente OAuth en {cliente}. Sigue los pasos de dashboard/README.md.")
+        flujo = InstalledAppFlow.from_client_secrets_file(str(cliente), SOLO_LECTURA)
+        print("Se abre el navegador para que des permiso de solo lectura a tu hoja…")
+        cred = flujo.run_local_server(port=0, open_browser=True)
+    token.parent.mkdir(parents=True, exist_ok=True)
+    token.write_text(cred.to_json(), encoding="utf-8")
+    token.chmod(0o600)
+    return cred
+
+
+def leer_rangos(id_hoja: str, cred) -> dict[str, list[list[Any]]]:
+    from google.auth.transport.requests import AuthorizedSession
+
     sesion = AuthorizedSession(cred)
     url = f"https://sheets.googleapis.com/v4/spreadsheets/{id_hoja}/values:batchGet"
     params = [("ranges", r) for r in RANGOS.values()]

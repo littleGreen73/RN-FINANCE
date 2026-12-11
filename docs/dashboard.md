@@ -30,7 +30,7 @@ Hoja de Google Sheets ──(API de Sheets, solo lectura)──> exportar.py ─
 ## Fases
 
 1. **Prototipo con datos inventados** (hecho): web, contrato, servidor local, lector de la hoja.
-2. **Conectarlo a la hoja real**: cuenta de servicio con permiso de lector, `exportar` programado.
-3. **Apuntar gastos desde el dashboard**: un formulario que hace `POST /api/movimientos` al servidor local y este añade **una fila a Movimientos** de la hoja (con permiso de editor solo para eso). La hoja sigue siendo la fuente de verdad: el dashboard no guarda nada propio. Se validan tipo, cuenta y categoría contra sus pestañas y nunca se escribe en columnas de fórmula.
+2. **Conectarlo a la hoja real**: autorización con tu cuenta de Google en el navegador (OAuth de escritorio, solo lectura), token guardado en `~/.config/rn-finance/`, `exportar` programado.
+3. **Apuntar gastos desde el dashboard**: un formulario que hace `POST /api/movimientos` al servidor local y este añade **una fila a Movimientos** de la hoja (pidiendo entonces permiso de escritura, `spreadsheets`, en vez del de solo lectura). La hoja sigue siendo la fuente de verdad: el dashboard no guarda nada propio. Se validan tipo, cuenta y categoría contra sus pestañas y nunca se escribe en columnas de fórmula.
 4. **Panel en el centro de mando**: el centro de mando lee `panel.json` (nombre, icono, URL, rutas de la API) y muestra una tarjeta con `/api/resumen`, igual que hace con la Software Factory. Al pulsarla abre el dashboard completo.
 5. **Movimientos del banco**: lo que traiga bank-mcp / Enable Banking se escribe en la pestaña **Importar** de la hoja, no en el dashboard. Así las reglas y el «¿Ya en Movimientos?» siguen funcionando y el dashboard no cambia.

@@ -3,7 +3,8 @@
 
 Uso:
   python3 finanzas.py ejemplo            # genera datos/finanzas.json con datos INVENTADOS
-  python3 finanzas.py exportar           # lee tu hoja (config.local.json) y genera datos/finanzas.json
+  python3 finanzas.py exportar           # lee tu hoja (la 1.ª vez pide permiso en el navegador)
+  python3 finanzas.py desconectar        # borra el permiso guardado en tu ordenador
   python3 finanzas.py servir [--puerto 8765]   # abre el dashboard en http://127.0.0.1:8765
   python3 finanzas.py demo salida.html   # un único HTML con datos inventados, para enseñarlo
 
@@ -43,10 +44,25 @@ def cmd_exportar(_args) -> None:
     from rnfin import hoja
 
     if not CONFIG.exists():
-        sys.exit("Falta config.local.json. Copia config.example.json y rellénalo (ver README).")
+        sys.exit("Falta config.local.json. Copia config.example.json y pon el id de tu hoja (ver README).")
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
-    rangos = hoja.leer_rangos(cfg["id_hoja"], str((AQUI / cfg["clave_servicio"]).expanduser()))
-    guardar(hoja.convertir(rangos))
+    cliente = pathlib.Path(cfg.get("cliente_oauth", hoja.CLIENTE_POR_DEFECTO)).expanduser()
+    token = pathlib.Path(cfg.get("token", hoja.TOKEN_POR_DEFECTO)).expanduser()
+    cred = hoja.credenciales(cliente, token)
+    guardar(hoja.convertir(hoja.leer_rangos(cfg["id_hoja"], cred)))
+
+
+def cmd_desconectar(_args) -> None:
+    """Borra el token local. Para quitar también el permiso: myaccount.google.com/permissions."""
+    from rnfin import hoja
+
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8")) if CONFIG.exists() else {}
+    token = pathlib.Path(cfg.get("token", hoja.TOKEN_POR_DEFECTO)).expanduser()
+    if token.exists():
+        token.unlink()
+        print(f"Borrado {token}")
+    else:
+        print("No había token guardado.")
 
 
 class Manejador(http.server.SimpleHTTPRequestHandler):
@@ -119,6 +135,7 @@ def main() -> None:
     sub = p.add_subparsers(dest="orden", required=True)
     sub.add_parser("ejemplo").set_defaults(f=cmd_ejemplo)
     sub.add_parser("exportar").set_defaults(f=cmd_exportar)
+    sub.add_parser("desconectar").set_defaults(f=cmd_desconectar)
     s = sub.add_parser("servir")
     s.add_argument("--puerto", type=int, default=8765)
     s.add_argument("--sin-navegador", action="store_true")
