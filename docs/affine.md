@@ -30,6 +30,29 @@ Qué llevar a AFFiNE y cómo:
 
 Los movimientos se quedan solo en la hoja.
 
+### Plantilla de la página de revisión
+
+```
+# Revisión de (mes y año)
+
+## Números del mes
+- Saldo libre:
+- Tasa de ahorro (objetivo):
+- Patrimonio neto y cambio frente al mes anterior:
+- Fondo de emergencia (meses cubiertos):
+
+## Presupuesto
+- Categorías por encima del 100 %:
+- Previsión anual frente a presupuesto anual:
+
+## Deudas y objetivos
+- Saldo pendiente total y deuda prioritaria:
+- Avance de cada objetivo:
+
+## Decisión del mes
+- Qué cambio y por qué:
+```
+
 ### Con la app de escritorio (fase 1)
 
 Claude no puede escribir en un espacio local, así que el paso es manual pero corto:

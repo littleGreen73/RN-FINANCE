@@ -28,4 +28,9 @@ Ideas recogidas del antiguo sistema de Notion y de Actual Budget y Firefly III:
 - Nueva pestaña Fijos para recibos y suscripciones, con próximo cobro y equivalente mensual, y casilla `Recurrente` en Movimientos.
 - Deudas añade tipo, entidad, día de pago, fecha de fin y el orden por los métodos avalancha y bola de nieve.
 
-Pendientes de la misma lista: reglas de categorización al importar el extracto del banco, previsión anual al ritmo del año, «Pagado por» y «Método de pago», y la rutina de revisión mensual.
+Y en una segunda tanda:
+
+- Pestañas Importar y Reglas: se pega el extracto del banco y la hoja sugiere tipo y categoría y avisa de lo ya apuntado. Se queda en fórmulas, sin scripts ni conexión al banco.
+- Presupuesto con real del año, previsión anual al ritmo de los meses que van, presupuesto anual y margen.
+- Columnas opcionales `Método de pago` y `Pagado por` en Movimientos.
+- Rutina de revisión mensual de 15 minutos en `docs/uso.md` y plantilla de la página de revisión en `docs/affine.md`.

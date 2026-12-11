@@ -65,8 +65,25 @@ Fila 4, copiar hasta la 33. La fila 4 lee la fila 2 de Categorias.
 | D4 Real | `=IF($A4="";"";IF($B4="Ingreso";1;-1)*SUMIFS(Movimientos!$I:$I;Movimientos!$E:$E;$A4;Movimientos!$A:$A;">="&Ajustes!$B$5;Movimientos!$A:$A;"<="&Ajustes!$B$6))` |
 | E4 Diferencia | `=IF($A4="";"";IF($B4="Ingreso";D4-C4;C4-D4))` |
 | F4 % usado | `=IF($A4="";"";IF(C4=0;0;D4/C4))` |
+| G4 Real del año | `=IF($A4="";"";IF($B4="Ingreso";1;-1)*SUMIFS(Movimientos!$I:$I;Movimientos!$E:$E;$A4;Movimientos!$A:$A;">="&DATE(Ajustes!$B$3;1;1);Movimientos!$A:$A;"<="&Ajustes!$B$6))` |
+| H4 Previsión anual | `=IF($A4="";"";G4/Ajustes!$B$4*12)` |
+| I4 Presupuesto anual | `=IF(OR($A4="";$C4="");"";$C4*12)` |
+| J4 Margen anual | `=IF(OR($A4="";$I4="");"";IF($B4="Ingreso";H4-I4;I4-H4))` |
 
 El signo se invierte en los gastos para que el «Real» salga en positivo. La diferencia es positiva cuando vas bien: ingresas más o gastas menos de lo previsto.
+
+## Importar
+
+Cada fórmula va solo en la fila 2 y rellena la columna entera.
+
+| Celda | Fórmula |
+|---|---|
+| E2 Tipo sugerido | `=ARRAYFORMULA(IF(C2:C="";"";IF(C2:C>0;"Ingreso";"Gasto")))` |
+| F2 Importe | `=ARRAYFORMULA(IF(C2:C="";"";ABS(C2:C)))` |
+| G2 Categoría sugerida | `=MAP(B2:B;LAMBDA(c;IF(c="";"";IFERROR(INDEX(FILTER(Reglas!$B$2:$B;Reglas!$A$2:$A<>"";ISNUMBER(SEARCH(Reglas!$A$2:$A;c)));1);"Sin regla"))))` |
+| H2 ¿Ya en Movimientos? | `=ARRAYFORMULA(IF(C2:C="";"";IF(COUNTIFS(Movimientos!$A$2:$A;A2:A;Movimientos!$G$2:$G;ABS(C2:C))>0;"Sí";"No")))` |
+
+`SEARCH` no distingue mayúsculas; `FILTER` devuelve las reglas que encajan en su orden y `INDEX(…;1)` se queda con la primera.
 
 ## Resumen
 

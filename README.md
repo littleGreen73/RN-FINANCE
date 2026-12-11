@@ -28,11 +28,12 @@ Web: https://littlegreen73.github.io/RN-FINANCE/
 - [x] Comprobación automática que impide subir datos
 - [x] Web en GitHub Pages con el tema Rumbo Norte
 - [x] Tipo de movimiento y traslados en una fila, pestaña Fijos y más datos de deudas
-- [ ] Reglas de categorización al importar el extracto del banco
-- [ ] Previsión anual al ritmo del año en Presupuesto
-- [ ] Columnas opcionales «Pagado por» y «Método de pago»
+- [x] Importar el extracto del banco con reglas de categoría
+- [x] Previsión anual al ritmo del año en Presupuesto
+- [x] Columnas opcionales «Pagado por» y «Método de pago»
+- [x] Rutina de revisión mensual documentada
 - [ ] Espacio local de AFFiNE con páginas de Resumen, Objetivos y Revisión mensual
-- [ ] Rutina de revisión mensual con Claude leyendo la hoja
+- [ ] Revisión mensual automática con Claude leyendo la hoja
 - [ ] Opcional: AFFiNE autoalojado con Docker en local y conexión MCP para que Claude escriba en AFFiNE
 
 Las tareas abiertas están en los issues del repositorio.
