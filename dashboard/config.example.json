@@ -1,0 +1,5 @@
+{
+  "_nota": "Copia este fichero como config.local.json (git lo ignora) y rellénalo. Nunca subas el id real.",
+  "id_hoja": "PEGA_AQUI_EL_ID_DE_TU_HOJA",
+  "clave_servicio": "~/.config/rn-finance/cuenta-servicio.json"
+}

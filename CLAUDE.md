@@ -13,7 +13,8 @@ Si una tarea pide guardar datos aquí, para y avisa. Los datos viven solo en la 
 ## Qué hay aquí
 
 - `plantilla/`: estructura vacía de la hoja (pestañas, columnas, fórmulas, categorías por defecto).
-- `docs/`: guía de uso, montaje de AFFiNE y registro de decisiones.
+- `docs/`: guía de uso, dashboard, montaje de AFFiNE y registro de decisiones.
+- `dashboard/`: web local solo visual que lee la hoja (Python, JSON y HTML, kit Graphite Data). Sus datos (`dashboard/datos/`) y `config.local.json` nunca se suben; para probar usa `python3 dashboard/finanzas.py ejemplo`.
 - `docs-site/`: web de GitHub Pages con el tema Rumbo Norte. Solo publica las guías listadas en `docs-site/build.mjs`.
 - `.github/workflows/sin-datos.yml`: comprobación que falla si alguien sube datos.
 

@@ -1,0 +1,81 @@
+/* RN Finance · capa propia sobre el kit Graphite Data (kit/tokens.css + kit/theme.css). */
+
+/* Colores de series para gráficos (paleta categórica validada en claro y oscuro).
+   El texto nunca lleva el color de la serie: usa --text o --muted. */
+:root, [data-theme="light"] {
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+  --grid: #e7e7e7; --base: #c2c2c2;
+}
+[data-theme="dark"] {
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+  --grid: #26262b; --base: #3a3a42;
+}
+
+.app { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.side { position: sticky; top: 0; height: 100vh; }
+.side .marca { display: flex; gap: 10px; align-items: center; padding: 4px 6px 10px; }
+.side .pie { margin-top: auto; padding: 10px; line-height: 1.4; }
+main { padding: 20px 24px 60px; min-width: 0; max-width: 1280px; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.top h1 { margin: 2px 0 0; }
+.acciones { display: flex; gap: 8px; align-items: center; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.kpi-card { display: flex; flex-direction: column; gap: 2px; }
+.kpi-card .kpi { font-size: 24px; }
+.kpi-fila { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dos { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; margin-bottom: 12px; }
+.mitad { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.card h2 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+.card .cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+
+/* gráficos */
+.graf { width: 100%; display: block; overflow: visible; }
+.graf text { fill: var(--muted); font: 11.5px var(--font); }
+.graf .grid { stroke: var(--grid); stroke-width: 1; }
+.graf .base { stroke: var(--base); stroke-width: 1; }
+.graf .marca-obj { stroke: var(--text); stroke-width: 2; stroke-dasharray: 4 3; }
+.graf .valor { fill: var(--text); font-weight: 600; }
+.graf [data-tip] { cursor: default; }
+.graf .hit { fill: transparent; }
+.graf .hit:hover { fill: color-mix(in srgb, var(--text) 6%, transparent); }
+.leyenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
+.leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.leyenda .linea { width: 14px; height: 0; border-top: 2px dashed var(--text); border-radius: 0; vertical-align: 3px; }
+
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--card); color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: var(--pop); padding: 8px 10px;
+  font-size: 12.5px; line-height: 1.45; max-width: 260px; }
+.tip b { display: block; margin-bottom: 2px; }
+
+/* barra de uso (bullet) */
+.uso { position: relative; height: 8px; background: var(--track); border-radius: 999px; min-width: 120px; }
+.uso > span { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--s1); }
+.uso > span.alto { background: var(--warn); }
+.uso > span.pasado { background: var(--bad); }
+.uso > em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); left: 100%; }
+.uso-wrap { display: flex; align-items: center; gap: 10px; }
+.uso-wrap .pct { width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pos { color: var(--ok-t); }
+.neg { color: var(--bad-t); }
+.t td, .t th { vertical-align: middle; }
+.scroll { overflow-x: auto; }
+.filtros { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.filtros input[type=text] { font-weight: 500; font-size: 14px; min-width: 220px; }
+.vacio { padding: 24px; text-align: center; color: var(--muted); }
+.aviso { margin-bottom: 12px; }
+.mini { height: 6px; background: var(--track); border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
+.mini > span { display: block; height: 100%; background: var(--s3); border-radius: 999px; }
+.objetivos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.objetivo { display: flex; gap: 12px; align-items: center; }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); }
+  .side .ng, .side .pie { display: none; }
+  .dos { grid-template-columns: 1fr; }
+}
+@media (forced-colors: active) { .uso > span, .mini > span { background: CanvasText; } }
+.btn .fase { font: 500 10.5px var(--mono); opacity: .8; border: 1px solid currentColor; border-radius: 999px; padding: 1px 6px; }

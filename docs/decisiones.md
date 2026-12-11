@@ -34,3 +34,7 @@ Y en una segunda tanda:
 - Presupuesto con real del año, previsión anual al ritmo de los meses que van, presupuesto anual y margen.
 - Columnas opcionales `Método de pago` y `Pagado por` en Movimientos.
 - Rutina de revisión mensual de 15 minutos en `docs/uso.md` y plantilla de la página de revisión en `docs/affine.md`.
+
+## 2026-12-11: dashboard propio en lugar de AFFiNE
+
+AFFiNE se descarta como capa visual. Se monta un dashboard local con Python, JSON y HTML y el kit de tema Graphite Data, igual que el resto de aplicaciones. La hoja sigue siendo el motor y el dashboard solo lee las pestañas ya calculadas a través de un JSON con contrato propio. Apuntar gastos desde el dashboard (fase 3) escribirá en la hoja, nunca en un almacén aparte. Detalle en [`dashboard.md`](dashboard.md).

@@ -1,0 +1,69 @@
+/* Graphite Data · componentes. Requiere tokens.css. */
+*{box-sizing:border-box}
+html{color-scheme:light}[data-theme="dark"]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+[data-theme="dark"] body{background:radial-gradient(1000px 340px at 50% -160px,var(--glow) 0%,var(--bg) 70%) fixed,var(--bg)}
+a{color:var(--accent-t)}
+code{font:12.5px var(--mono);background:var(--track);padding:1px 6px;border-radius:6px}
+/* tipografía */
+.h0{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.h1{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.h3{font-size:16px;font-weight:600;letter-spacing:-.005em;line-height:1.3}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+[data-theme="dark"] .eyebrow{font:500 11px var(--mono);letter-spacing:.09em}
+.muted{color:var(--muted)}.small{font-size:13px}.kpi{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+/* botones */
+.btn{appearance:none;border:0;border-radius:10px;background:var(--accent);color:var(--on-fill);font:600 14px/1 var(--font);padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.5;cursor:default;filter:none}.btn svg{width:16px;height:16px}
+.btn.sec{background:var(--card);color:var(--text);border:1px solid var(--line-strong)}.btn.sec:hover{background:var(--elev)}
+.btn.sm{padding:7px 12px;font-size:13px}
+[data-theme="dark"] .btn{border-radius:11px}
+.btn:focus-visible,.tab:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+.iconbtn{appearance:none;border:1px solid var(--line-strong);background:var(--card);color:var(--muted);border-radius:9px;width:30px;height:30px;display:grid;place-items:center;cursor:pointer}
+.iconbtn:hover{background:var(--elev);color:var(--text)}.iconbtn svg{width:16px;height:16px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* tarjetas */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+[data-theme="dark"] .card{border:1px solid var(--line-strong);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 40%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.card.alert{border-left:4px solid var(--warn)}.card.next-card{border-left:4px solid var(--accent)}
+[data-theme="dark"] .card.alert{box-shadow:inset 4px 0 0 var(--warn);border-left:1px solid var(--line-strong)}
+[data-theme="dark"] .card.next-card{box-shadow:inset 4px 0 0 var(--accent);border-left:1px solid var(--line-strong)}
+.label{font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+/* chips y puntos de estado */
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--track);color:var(--muted)}
+[data-theme="dark"] .chip{font-family:var(--mono);font-weight:500;font-size:11px;border:1px solid var(--line-strong)}
+.chip.ok{background:color-mix(in srgb,var(--ok) 15%,var(--card));color:var(--ok-t)}
+.chip.wip{background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent-t)}
+.chip.warn{background:color-mix(in srgb,var(--warn) 17%,var(--card));color:var(--warn-t)}
+.chip.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad-t)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--idle);display:inline-block}
+.dot.ok{background:var(--ok)}.dot.wip{background:var(--accent)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+/* pestañas */
+.tabs{display:inline-flex;background:var(--track);border-radius:11px;padding:3px;gap:2px}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);font:600 14px/1 var(--font);padding:8px 18px;border-radius:9px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+/* campos */
+select,input[type=text]{font:600 15px var(--font);color:var(--text);background:var(--card);border:1px solid var(--line-strong);border-radius:10px;padding:8px 12px}
+/* navegación lateral */
+.side{background:var(--card);border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;gap:2px}
+.nav .ng{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:12px 10px 4px}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--text);text-decoration:none;cursor:pointer}
+.nav a:hover{background:var(--elev)}
+.nav a[aria-current=page]{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-t);font-weight:600}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--on-fill);display:grid;place-items:center}
+/* tablas */
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+.t th{text-align:left;color:var(--muted);font-weight:600;padding:9px 12px;font-size:13px}
+.t td{padding:9px 12px;border-top:1px solid var(--line)}
+.t tr:hover td{background:var(--elev)}
+/* listas */
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0}
+pre{white-space:pre-wrap;background:var(--elev);padding:10px 12px;border-radius:10px;font:12.5px/1.5 var(--mono);margin:8px 0 0}
+/* anillo de progreso (SVG) */
+.ring circle{fill:none;stroke-width:7}.ring .track{stroke:var(--track)}
+.ring .bar{stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;stroke:var(--accent)}
+.ring text{font-weight:700;fill:var(--text);text-anchor:middle;dominant-baseline:central}
+/* panel lateral y toast */
+.pop{background:var(--card);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--pop);padding:6px}
