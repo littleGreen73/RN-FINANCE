@@ -49,7 +49,8 @@ def credenciales(cliente: pathlib.Path = CLIENTE_POR_DEFECTO, token: pathlib.Pat
     if cred and cred.expired and cred.refresh_token:
         try:
             cred.refresh(Request())
-        except Exception:  # token caducado o revocado: se vuelve a pedir permiso
+        except Exception:  # token caducado (app en modo prueba: 7 días) o revocado
+            print("El permiso guardado ha caducado; hay que volver a aceptarlo.")
             cred = None
     if not cred or not cred.valid:
         if not cliente.exists():

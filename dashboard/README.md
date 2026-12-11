@@ -30,7 +30,7 @@ Google exige que cada programa que lee tus hojas tenga una llave propia. Es grat
    - Nombre de la aplicación: `RN Finance`; correo de asistencia: el tuyo.
    - Público: **Externo**.
    - Datos de contacto: tu correo. Acepta y crea.
-4. En **Público** (Audience), en **Usuarios de prueba**, añade tu propio correo.
+4. En **Público** (Audience), pulsa **Publicar aplicación** y confirma. Así el permiso no caduca a los 7 días. Sigue siendo una app solo tuya: nadie más puede usarla sin tu llave.
 5. En **Clientes**, pulsa **Crear cliente** → tipo de aplicación **App de escritorio** → nombre `dashboard` → **Crear**.
 6. Pulsa **Descargar JSON**. Guarda ese fichero como `~/.config/rn-finance/cliente-oauth.json` (crea la carpeta si no existe). **No lo metas en el repo.**
 
@@ -50,9 +50,9 @@ En el navegador verás un aviso de «Google no ha verificado esta aplicación»:
 
 Para refrescar los datos, vuelve a ejecutar `exportar` (sin navegador a partir de la segunda vez).
 
-### Si te vuelve a pedir permiso cada semana
+### Si dejaste la app «en prueba»
 
-Mientras la app está «en prueba», Google caduca el permiso a los 7 días. Para evitarlo: Google Auth Platform → **Público** → **Publicar aplicación**. Sigue siendo solo tuya; solo cambia que el permiso no caduca.
+En modo prueba Google caduca el permiso a los 7 días. No se rompe nada: el siguiente `exportar` vuelve a abrir el navegador para que aceptes otra vez. Para que no pase, publica la app (paso 4).
 
 ### Quitar el permiso
 
