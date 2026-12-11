@@ -19,3 +19,13 @@ La app de escritorio con espacio local no necesita cuenta ni servidor. Su límit
 ## 2026-12-11: web con el tema Rumbo Norte
 
 Como en el resto de proyectos públicos, la documentación se publica en GitHub Pages con el tema del kit de marca de Rumbo Norte (mismo montaje que bishop-hq: `docs-site/`, Jekyll y GitHub Actions). La web solo publica las guías de una lista cerrada, sin hojas ni CSV.
+
+## 2026-12-11: tipo de movimiento, fijos y más datos de deudas
+
+Ideas recogidas del antiguo sistema de Notion y de Actual Budget y Firefly III:
+
+- Movimientos lleva `Tipo` (Gasto, Ingreso, Traslado) y el importe va siempre en positivo. Un traslado entre cuentas es una sola fila con `Cuenta destino`, en lugar de dos filas. Las fórmulas suman una columna calculada con el signo.
+- Nueva pestaña Fijos para recibos y suscripciones, con próximo cobro y equivalente mensual, y casilla `Recurrente` en Movimientos.
+- Deudas añade tipo, entidad, día de pago, fecha de fin y el orden por los métodos avalancha y bola de nieve.
+
+Pendientes de la misma lista: reglas de categorización al importar el extracto del banco, previsión anual al ritmo del año, «Pagado por» y «Método de pago», y la rutina de revisión mensual.

@@ -15,6 +15,33 @@
 
 Límite: Claude no puede leer ni escribir en un espacio local. El servidor MCP de la comunidad ([affine-mcp-server](https://github.com/DAWNCR0W/affine-mcp-server)) solo trabaja con espacios alojados en un servidor de AFFiNE. En esta fase, Claude te da el resumen del mes leyendo la hoja y tú lo pegas en AFFiNE.
 
+## Pasar la hoja a AFFiNE
+
+La hoja de Google Sheets sigue siendo el motor y AFFiNE es el panel y el diario. No conviene copiar todos los movimientos a AFFiNE: sus bases de datos tienen columnas de número, fecha, selección y casilla, pero aún no tienen fórmulas ni relaciones entre tablas (figuran como «próximamente» en su documentación). Los totales, el presupuesto y los saldos dejarían de calcularse.
+
+Qué llevar a AFFiNE y cómo:
+
+| En AFFiNE | Qué contiene | De dónde sale | Cada cuánto |
+|---|---|---|---|
+| Página «Revisión de (mes)» | Saldo libre, tasa de ahorro, categorías pasadas de presupuesto, patrimonio y las decisiones del mes | Pestaña Resumen y Presupuesto | Una vez al mes |
+| Base «Objetivos» | Objetivo, importe, fecha, estado | Pestaña Objetivos | Al revisar el mes |
+| Base «Fijos» | Concepto, importe, frecuencia, próximo cobro, activo | Pestaña Fijos | Al revisar el trimestre |
+| Base «Deudas» | Deuda, tipo, saldo pendiente, cuota, orden de pago | Pestaña Deudas | Al revisar el mes |
+
+Los movimientos se quedan solo en la hoja.
+
+### Con la app de escritorio (fase 1)
+
+Claude no puede escribir en un espacio local, así que el paso es manual pero corto:
+
+1. Pide a Claude «prepárame la revisión de este mes para AFFiNE». Claude lee la hoja y te devuelve el texto de la página y las tablas en Markdown.
+2. En AFFiNE, pega el texto en una página nueva. Para las tablas, pégalas en la página o usa *Importar → Markdown*; después puedes convertir una tabla en base de datos para filtrarla y agruparla.
+3. Revisa los números y añade tus notas.
+
+### Con AFFiNE autoalojado (fase 2)
+
+Con el servidor en tu ordenador y el MCP conectado (ver la fase 2, más abajo), Claude puede hacer el paso entero: lee la hoja con el conector de Google Sheets, crea la página de revisión del mes y actualiza las filas de las bases de Objetivos, Fijos y Deudas en AFFiNE. Se puede dejar como una tarea programada a principio de mes.
+
 ## Fase 2 (opcional): AFFiNE autoalojado en tu ordenador
 
 Solo si quieres que Claude escriba en AFFiNE por ti. Sigue siendo local: el servidor corre en tu máquina, en `localhost`.
