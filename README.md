@@ -18,7 +18,7 @@ Web: https://littlegreen73.github.io/RN-FINANCE/
 ## Empezar
 
 1. Crea una hoja nueva en Google Sheets siguiendo [`plantilla/estructura.md`](plantilla/estructura.md) y las fórmulas de [`plantilla/formulas.md`](plantilla/formulas.md). Las cabeceras de cada pestaña están en [`plantilla/cabeceras/`](plantilla/cabeceras/) y las categorías por defecto en [`plantilla/categorias.csv`](plantilla/categorias.csv).
-2. Lee [`docs/uso.md`](docs/uso.md) para saber cómo apuntar movimientos, ahorro e inversión.
+2. Lee [`docs/uso.md`](docs/uso.md) para saber cómo apuntar movimientos, traslados, ahorro, fijos y deudas.
 3. Monta tu espacio de AFFiNE con [`docs/affine.md`](docs/affine.md).
 
 ## Hoja de ruta
@@ -27,8 +27,13 @@ Web: https://littlegreen73.github.io/RN-FINANCE/
 - [x] Plantilla de la hoja documentada
 - [x] Comprobación automática que impide subir datos
 - [x] Web en GitHub Pages con el tema Rumbo Norte
+- [x] Tipo de movimiento y traslados en una fila, pestaña Fijos y más datos de deudas
+- [x] Importar el extracto del banco con reglas de categoría
+- [x] Previsión anual al ritmo del año en Presupuesto
+- [x] Columnas opcionales «Pagado por» y «Método de pago»
+- [x] Rutina de revisión mensual documentada
 - [ ] Espacio local de AFFiNE con páginas de Resumen, Objetivos y Revisión mensual
-- [ ] Rutina de revisión mensual con Claude leyendo la hoja
+- [ ] Revisión mensual automática con Claude leyendo la hoja
 - [ ] Opcional: AFFiNE autoalojado con Docker en local y conexión MCP para que Claude escriba en AFFiNE
 
 Las tareas abiertas están en los issues del repositorio.
